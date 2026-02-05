@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="PracticeFollowMouse/PracticeFollowMouse.vcxproj" />
+  <Project Path="PracticeFollowMouse/PracticeFollowMouse.vcxproj" Id="255b486a-c706-446a-ae12-179fbb19d6c4" />
 </Solution>
