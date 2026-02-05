@@ -4,10 +4,31 @@
 using namespace std;
 
 int main() {
-	HWND test = initgraph(1280, 720);
-	SetWindowTextW(test, L"球跟随鼠标");
-	while(true) {
+    HWND test = initgraph(1280, 720);
+    SetWindowTextW(test, L"球跟随鼠标");
 
-	}
-	return 0;
+    int x = 640;
+    int y = 360;
+
+	BeginBatchDraw();
+
+    while (true) {
+		// 创建这个结构体变量用于存储捕获到的消息。
+        ExMessage msg;
+		// peekmessage 函数用于检查消息队列中是否有消息可用。
+        // 如果有消息可用，它会将该消息存储在 msg 变量中，并返回 true；否则返回 false。
+        while (peekmessage(&msg, -1)) { 
+            //检查当前捕获到的消息是不是 “鼠标移动” 消息。
+            if (msg.message == WM_MOUSEMOVE) {
+                x = msg.x;
+                y = msg.y;
+            }
+        }
+		// 清除当前绘图窗口的内容。
+        cleardevice();
+        solidcircle(x, y, 30);
+		FlushBatchDraw();
+    }
+    EndBatchDraw();
+    return 0;
 }
